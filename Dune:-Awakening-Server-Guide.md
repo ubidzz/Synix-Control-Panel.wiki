@@ -30,7 +30,7 @@ Because Dune utilizes its own internal launcher structure (`battlegroup.bat`), S
 
 1. Open Synix **Settings** (gear icon) and enable **Run as Administrator**. (Dune: Awakening dedicated launchers require Administrator privileges to execute their virtualization scripts properly).
 2. Go to the **SteamCMD** tab and download the **Dune: Awakening** server files. *(Ensure your installation path contains no spaces or illegal characters).*
-3. Return to the dashboard and click **Add New Server**.
+3. Return to the dashboard and click ``Server Actions -> Install Server``.
 4. Select **Dune: Awakening** from the game template dropdown.
 5. Click **Start Server**. Synix will display a warning reminding you to have your Funcom Self-Host Token ready.
 6. The Dune terminal will launch and prompt you to insert your token. 
