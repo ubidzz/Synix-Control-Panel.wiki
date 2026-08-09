@@ -1,1 +1,45 @@
-Welcome to the Synix-Control-Panel wiki!
+# 🛸 Welcome to the Synix Control Panel Wiki
+
+**Synix** is a powerful, zero-admin, non-invasive management suite for dedicated game servers on Windows. Designed for both casual users and power hosters, Synix automates the deployment, configuration, and lifecycle management of over 130 different game servers.
+
+Whether you are hosting a private world for friends or managing a massive public community, Synix handles the heavy lifting so you can focus on playing.
+
+---
+
+## ✨ Core Features
+
+* 🚀 **Automated Deployments:** Seamless integration with SteamCMD and direct APIs (like Mojang) for one-click, portable server installations.
+* 🛑 **Advanced Graceful Shutdowns:** Engineered with memory-mapped buffer injection to safely save world data and cleanly shut down processes, bypassing forced task-kills.
+* 🧠 **Autonomous Watchdog:** Monitors server health in the background, automatically detecting process freezes and initiating staged crash recoveries.
+* 🛡️ **System Resource Guard:** Protects your host operating system by enforcing RAM overhead buffers and CPU ingress throttling.
+* 📡 **Live Telemetry & Player Tracking:** Real-time PID tracking, interactive resource graphs, and accurate live player counts using native A2S and SLP network protocols.
+* 💾 **Smart Rolling Backups:** Automated, customizable `.zip` world backups that automatically purge old archives to conserve disk space.
+* 👾 **Discord Integration:** Built-in webhook support for real-time alerts on server boots, shutdowns, and crash recoveries.
+
+---
+
+## 📚 Wiki Directory
+
+Use the links below to navigate the Synix Knowledge Base and learn how to configure your environment:
+
+* 📖 **[Getting Started & Installation](wiki-link-here)**
+  * *First-time setup, Winget installation, and understanding the Synix file structure.*
+* 🎮 **[Supported Games List](wiki-link-here)**
+  * *A complete directory of all 130+ supported titles, default ports, and custom engine rules (like Minecraft Java and Dune: Awakening).*
+* ⚙️ **[Server Configuration & Dashboard](wiki-link-here)**
+  * *Adding/editing servers, understanding Port architectures (Game, Query, RCON, App), and Global Settings.*
+* 🌐 **[Networking & Port Forwarding](wiki-link-here)**
+  * *Master guide for WAN/LAN links, NAT Hairpinning, and Steam Master Server registration.*
+* 🔧 **[Maintenance & Watchdog](wiki-link-here)**
+  * *Setting up automated backups, game updates, and Discord webhook alerts.*
+* 🚨 **[Troubleshooting & FAQs](wiki-link-here)**
+  * *Resolving missing DLLs, Windows Firewall rules, and SmartScreen warnings.*
+
+---
+
+## ⚡ Quick Start
+
+The fastest way to install or update Synix is via the Windows Package Manager. Open your Command Prompt or PowerShell and run:
+
+```bash
+winget install synix
