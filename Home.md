@@ -22,7 +22,7 @@ Whether you are hosting a private world for friends or managing a massive public
 
 Use the links below to navigate the Synix Knowledge Base and learn how to configure your environment:
 
-* 📖 **[Getting Started & Installation](wiki-link-here)**
+* 📖 **[Getting Started & Installation](https://github.com/ubidzz/Synix-Control-Panel/wiki/Getting-Started-&-Installation)**
   * *First-time setup, Winget installation, and understanding the Synix file structure.*
 * 🎮 **[Supported Games List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List)**
   * *A complete directory of all 130+ supported titles, default ports, and custom engine rules (like Minecraft Java and Dune: Awakening).*
