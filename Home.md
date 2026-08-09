@@ -30,7 +30,7 @@ Use the links below to navigate the Synix Knowledge Base and learn how to config
   * *Adding/editing servers, understanding Port architectures (Game, Query, RCON, App), and Global Settings.*
 * 🌐 **[Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding)**
   * *Master guide for WAN/LAN links, NAT Hairpinning, and Steam Master Server registration.*
-* 🔧 **[Maintenance & Watchdog](wiki-link-here)**
+* 🔧 **[Maintenance & Watchdog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Maintenance-&-Watchdog)**
   * *Setting up automated backups, game updates, and Discord webhook alerts.*
 * 🚨 **[Troubleshooting & FAQs](wiki-link-here)**
   * *Resolving missing DLLs, Windows Firewall rules, and SmartScreen warnings.*
