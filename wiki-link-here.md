@@ -15,9 +15,6 @@ Synix utilizes a two-tier network diagnostic check shown on the dashboard:
 ## 🛣️ Port Forwarding Master Guide
 To make your server accessible on the internet, forward the required ports on your home router:
 
-## 🛣️ Port Forwarding Master Guide
-To make your server accessible on the internet, forward the required ports on your home router:
-
 1. **Find your LAN IP:** Determine your LAN IP (e.g., `192.168.1.50`) from the bottom status bar in Synix.
 2. **Find your Router IP (Default Gateway):** Open Windows Command Prompt (`cmd`), type `ipconfig`, and press Enter. Look for the **Default Gateway** address (typically `192.168.1.1` or `10.0.0.1`).
 3. **Access your Router:** Type that Default Gateway IP into your web browser's address bar to open your router's admin panel.
