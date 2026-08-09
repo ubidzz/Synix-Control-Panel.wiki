@@ -63,4 +63,3 @@ Behind the scenes, Synix containerizes every game server using a unique, sanitiz
 **Why this is critical for server hosting:**
 * **Collision Prevention:** It strictly prevents multiple instances of the same game (e.g., hosting two separate Rust or ARK servers) from reading or overwriting each other's configuration files.
 * **Folder Path Sanitization:** Synix automatically strips out spaces and illegal Windows characters (`<`, `>`, `*`, `?`, `"`, `\`, `|`, `/`) from the Server Name to ensure background launch arguments execute cleanly without command-line parameter failures.
-* **Total Portability:** The entire root structure is relative. If you move your `C:\Synix` folder to another hard drive (like `D:\Synix`), Synix auto-heals all internal path pointers immediately upon opening the app.
