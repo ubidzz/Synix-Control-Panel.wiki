@@ -32,5 +32,5 @@ Use the links below to navigate the Synix Knowledge Base and learn how to config
   * *Master guide for WAN/LAN links, NAT Hairpinning, and Steam Master Server registration.*
 * 🔧 **[Maintenance & Watchdog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Maintenance-&-Watchdog)**
   * *Setting up automated backups, game updates, and Discord webhook alerts.*
-* 🚨 **[Troubleshooting & FAQs](wiki-link-here)**
+* 🚨 **[Troubleshooting & FAQs](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs)**
   * *Resolving missing DLLs, Windows Firewall rules, and SmartScreen warnings.*
