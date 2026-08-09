@@ -34,12 +34,3 @@ Use the links below to navigate the Synix Knowledge Base and learn how to config
   * *Setting up automated backups, game updates, and Discord webhook alerts.*
 * 🚨 **[Troubleshooting & FAQs](wiki-link-here)**
   * *Resolving missing DLLs, Windows Firewall rules, and SmartScreen warnings.*
-
----
-
-## ⚡ Quick Start
-
-The fastest way to install or update Synix is via the Windows Package Manager. Open your Command Prompt or PowerShell and run:
-
-```bash
-winget install synix
