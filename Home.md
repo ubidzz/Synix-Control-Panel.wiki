@@ -26,7 +26,7 @@ Use the links below to navigate the Synix Knowledge Base and learn how to config
   * *First-time setup, Winget installation, and understanding the Synix file structure.*
 * 🎮 **[Supported Games List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List)**
   * *A complete directory of all 130+ supported titles, default ports, and custom engine rules (like Minecraft Java and Dune: Awakening).*
-* ⚙️ **[Server Configuration & Dashboard](wiki-link-here)**
+* ⚙️ **[Server Configuration & Dashboard](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard)**
   * *Adding/editing servers, understanding Port architectures (Game, Query, RCON, App), and Global Settings.*
 * 🌐 **[Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding)**
   * *Master guide for WAN/LAN links, NAT Hairpinning, and Steam Master Server registration.*
