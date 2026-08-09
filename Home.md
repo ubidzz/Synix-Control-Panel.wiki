@@ -28,7 +28,7 @@ Use the links below to navigate the Synix Knowledge Base and learn how to config
   * *A complete directory of all 130+ supported titles, default ports, and custom engine rules (like Minecraft Java and Dune: Awakening).*
 * ⚙️ **[Server Configuration & Dashboard](wiki-link-here)**
   * *Adding/editing servers, understanding Port architectures (Game, Query, RCON, App), and Global Settings.*
-* 🌐 **[Networking & Port Forwarding](wiki-link-here)**
+* 🌐 **[Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding)**
   * *Master guide for WAN/LAN links, NAT Hairpinning, and Steam Master Server registration.*
 * 🔧 **[Maintenance & Watchdog](wiki-link-here)**
   * *Setting up automated backups, game updates, and Discord webhook alerts.*
