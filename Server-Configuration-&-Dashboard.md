@@ -1,63 +1,90 @@
-# ⚙️ Server Configuration & Dashboard
+# Server Configuration & Dashboard
 
-The Synix Dashboard is your central command station. This guide covers how to operate the dashboard, inspect running servers, and understand the core configuration options (like the port architecture).
-
----
-
-## 🎛️ Main Dashboard Operations
-Synix controls game servers using three primary control sequences:
-
-* **START SERVER:** Initiates pre-flight checks (RAM safety check, process sanity, optional Backup on Start, optional Update on Start) and launches the dedicated executable.
-* **STOP SERVER:** Initiates a staged, graceful shutdown sequence. Synix issues a soft termination signal to trigger world/player saves before using process termination fallback if necessary.
-* **RESTART SERVER:** Executes a staged Stop sequence followed by an automated delay and clean boot cycle.
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GET STARTED** · v1.0.24
 
 ---
 
-## 🔎 Server Details & Double-Click Inspector
-Double-click on any server row in the main grid view to launch the interactive 'Server Info' Inspector Window. 
+## The dashboard
 
-**Features in Server Info:**
-* Real-time PID tracking and memory consumption.
-* Exact command-line launch arguments verification.
-* Quick-access shortcuts to log files and root game directories.
-* Live LAN / WAN port binding telemetry.
+Select a server row before using its controls. **Search** and the status filter help you find entries.
 
----
+- **Installed Servers / Running Now:** Summary of registered and running servers.
+- **CPU / RAM cards:** Overall host usage, not just the Synix application's usage.
+- **Activity & Diagnostics:** Operational progress and messages that need attention.
+- **Readiness:** Checks for the selected server and explanations of remaining issues.
+- **Server Options:** Context-dependent actions such as folders, logs, updates, backups, connection tests, mods, and game-specific tools.
+- **Configure:** Edit the selected server's settings.
+- **Start / Restart / Stop:** Run the managed lifecycle workflow.
 
-## 📊 Live Resource Telemetry
-The interactive graph at the bottom of the dashboard monitors global host CPU and RAM utilization.
+Double-click a server row to inspect its details. Use the resource-monitor view for per-server process information. Closing a details or monitoring window does not stop the game server.
 
-**Resource Monitor Deep-Dive:**
-Click anywhere on the total resource graph to open the dedicated 'Resource Monitor' window. Here you can inspect PID, CPU utilization, working memory, and executable paths for every active game server managed by Synix.
+A launched process is not necessarily ready for players. Some games take time to load worlds or finish an external setup.
 
----
+## Create, import, or browse
 
-## ⚙️ Global Settings Menu & Privacy Mode
-Access the global settings menu via the gear icon in the top right corner of the main dashboard.
+**Add Server** offers creation, importing an existing installation, and browsing the Game Support Catalog.
 
-**Features:**
-* **Custom Backups & Rolling Limits:** Route all automated and manual server backups to a preferred global folder or secondary drive, and define a maximum saved backups limit to automatically purge old archives.
-* **Privacy Mode:** Hides sensitive information (like IPs) while screen sharing. *(Tip: You can still click the hidden IP labels on the dashboard to copy your actual IP address to your clipboard!)*
-* **Run as Administrator:** Enables advanced system management tasks (like Firewall Cleanup).
+- **Create:** Prepare a new supported installation.
+- **Import:** Register existing files without moving or reinstalling them. See [Importing Existing Servers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Importing-Existing-Servers).
+- **Catalog:** Check the profile's capabilities and verification information before choosing a game.
 
----
+## Beginner and Advanced mode
 
-## 📝 Adding vs. Editing Servers & First Boot
-Synix handles new installations differently than standard edits:
+The setup window's **Mode** button switches between Beginner and Advanced presentation. Beginner mode simplifies networking and installation controls; Advanced mode exposes additional technical options.
 
-* **New Server Install:** When creating a server, `IsFirstBoot` is set to `TRUE`. This ensures the setup wizard executes, downloads initial binaries, and prompts configuration windows.
-* **Editing Existing Servers:** Editing a server via 'Edit Server Settings' enforces `IsFirstBoot = FALSE`. The configuration warning window will NOT trigger repeatedly when adjusting existing server settings.
-* **Folder Cleaning:** Modifying a server name automatically triggers path sanitization to guarantee path stability on disk.
+Switching mode is a presentation change, not a reason to erase existing values. Advanced settings still require valid game-specific input.
 
-**Configuration Warning Dialog:**
-When launching a brand-new game server for the first time, Synix displays a reminder dialogue prompting you to review configuration options (`server.cfg`, admin passwords, maps). This dialogue only appears on new server installations and will not bother you during subsequent boots or parameter edits.
+## Setup pages
 
----
+| Page | What to review |
+|---|---|
+| General | Server name, game, edition/version/loader where supported, and available gameplay settings |
+| Security | Supported player/admin passwords, tokens, and security options |
+| World Generation | Supported world, seed, map, mode, and related values |
+| Network & RCON | Game/query/admin ports and supported connection settings |
+| Automation | Backup/update-on-start and scheduled-maintenance options |
+| Discord | Optional notification destinations and event routing |
+| Install & Launch | Server folder, launch requirements, and supported advanced arguments |
 
-## 🔌 The Port Trio & App Port Architecture
-Every hosted game server requires specific port bindings. Understanding these is critical for proper port forwarding:
+Fields are enabled according to the selected definition and edition. A disabled field is not necessarily broken: the game might not use it, might require an in-game setting, or might not expose that feature to Synix.
 
-1. **GAME PORT (UDP):** Core gameplay data and player movement packet synchronization.
-2. **QUERY PORT (UDP):** Used by Steam Server Browser and Master Lists (e.g., 27015/27016). Always assign unique query ports per server instance.
-3. **RCON PORT (TCP):** Remote console administration protocol for kick, ban, and state management tools.
-4. **APP PORT (TCP):** Specialized external management API port used by titles like Rust (Rust+ Mobile Companion App). Rust+ ports must always be set above 10000.
+Game keys, command syntax, map identifiers, and values sent to a server remain unchanged when the interface language changes.
+
+## The four setup checkpoints
+
+**Server details → Required settings → Review → Save server**
+
+The strip helps you navigate setup and find required input. It is not SteamCMD's download percentage or an installation timeline. **Review is optional**; valid required settings determine whether saving is available.
+
+The older Configuration Support banner has been removed. Use the active page's guidance, validation message, catalog details, and Readiness instead.
+
+## Start, stop, and restart
+
+- **Start** performs applicable prerequisite and port checks, installation/preparation, configured pre-start maintenance, and launch.
+- **Stop** records an intentional stop and attempts the supported graceful shutdown path. If necessary, a staged process-group fallback can terminate the remaining server processes.
+- **Restart** coordinates the stop and subsequent start to avoid duplicate instances.
+
+Save important progress before maintenance. A forced shutdown fallback cannot guarantee that a game has saved every pending change.
+
+Use Synix's controls rather than killing the process externally: an unexpected exit can trigger watchdog recovery. External deployments such as [Dune](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide) have different lifecycle limits.
+
+## Server Options
+
+Available actions depend on the game, current state, and supported controller. Examples include:
+
+- Open server folder, backup folder, configuration editor, or latest game log.
+- Update or validate game files.
+- Create or restore a server backup.
+- Run supported local/public connection checks.
+- Open the [Mod & Plugin Manager](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins).
+- Open [Minecraft console/player tools](https://github.com/ubidzz/Synix-Control-Panel/wiki/Minecraft-Server-Guide) or the [Satisfactory Control Center](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center).
+
+Do not assume every game supports RCON, a player-name list, or the same network test.
+
+## Advanced launch-file export
+
+Where the profile supports it, an exported launch file lets you start the game outside Synix. Review it before sharing: it can contain usable passwords or tokens required by the game.
+
+Do not run an exported launcher alongside Synix's Start action for the same server. An exported batch file does not reproduce all of Synix's monitoring, locking, maintenance, or shutdown coordination.
+
+See [Configuration Editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor) and [Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding) before editing advanced settings.

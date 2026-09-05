@@ -1,62 +1,67 @@
-# 🔧 Maintenance & Watchdog
+# Maintenance & Watchdog
 
-Synix is built to be a "set-and-forget" server engine. The built-in maintenance routines and Watchdog safeguards ensure your servers stay updated, backed up, and running smoothly without manual intervention.
-
----
-
-## 💾 Smart Backups & Rolling Limits
-Enabling **Backup on Start** in a server's settings triggers an automated archival process before the game boots.
-
-**Backup Behavior:**
-1. Synix targets the server's save data directory (using either the default or your custom path).
-2. The engine compresses the world state into a `.zip` file.
-3. The archive is stored in your designated Backup Repository with a timestamp suffix.
-4. **Rolling Limit Enforcement:** Synix checks the *Max Saved Backups Limit* in your Global Settings. If the limit is exceeded, it automatically deletes the oldest archive to conserve disk space.
-5. **Crash Exception:** Automated crash recoveries purposefully bypass backups to ensure rapid reboot times and prevent backing up corrupted memory states.
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **MANAGE & MAINTAIN** · v1.0.24
 
 ---
 
-## 🔄 Smart Updates & Manifest Validation
-* **Update on Start:** When enabled, Synix contacts SteamCMD before launching the server to download any newly released game patches.
-* **Validate Binaries:** Comparing your local files against the official Steam Master Manifest repairs corrupt executables or missing files without altering your world save data.
+Synix coordinates supported backups, updates, restarts, and process recovery. Automation still needs a running PC, available storage, and a server configuration that has been tested.
 
----
+## Backup on Start and Update on Start
 
-## 💬 Discord Webhook Integration
-Receive real-time server telemetry and alerts directly in your Discord server.
+Configure these per server under **Automation**.
 
-**How to set it up:**
-1. Open Discord > **Server Settings** > **Integrations** > **Webhooks**.
-2. Click **New Webhook** and copy the Webhook URL.
-3. Open Synix > **Edit Server** > Paste the URL into the **Discord Webhook** field.
+- **Backup on Start** creates a stopped-server backup before applicable launches.
+- **Update on Start** runs the supported game update check before launch.
+- Crash-recovery starts deliberately skip the normal backup routine.
 
-**Synix will post rich embedded messages for:**
-* 🚀 Server Boot Events
-* 🛑 Graceful Shutdowns
-* ⚠️ Watchdog Recovery & Crash Reboots
+A Synix application update is separate from an individual game's update. SteamCMD validation can redownload managed game files; back up modifications first instead of assuming every customized file will remain untouched.
 
----
+See [Backups, Restore & Transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers) for coverage and retention.
 
-## 🐺 Autonomous Watchdog Engine
-The Synix Watchdog operates as a background thread that actively monitors the health of your server's process loop.
+## Scheduled Smart Maintenance
 
-**Recovery Timeline:**
-* **Heartbeat Monitoring:** Monitors PID execution and process responsiveness continuously.
-* **Freeze Detection:** If a process hangs or becomes completely unresponsive for more than 60 seconds, the Watchdog marks it as `CRASHED`.
-* **Staged Recovery:** The Watchdog safely terminates the frozen PID, logs the failure, sends a Discord alert, and reboots the game server automatically.
+1. Open the selected server's automation/schedule settings.
+2. Enable its schedule and choose the days and time.
+3. Enable Smart Maintenance and select the available backup/update options.
+4. Decide whether to wait for players and set the maximum delay.
+5. Save, then test the workflow during an attended maintenance window.
 
----
+The schedule uses the PC's local time. Keep the clock and time zone correct.
 
-## 🛡️ Resource Guard (CPU & RAM Safety)
-Resource Guard actively prevents game server hosting from crashing your Windows host operating system.
+When due, Synix can defer while players are connected, then coordinate stopping the verified process group, backing up while stopped, updating, and restarting according to the selected options.
 
-**Safety Policies:**
-* **5GB RAM Overhead:** Synix calculates system memory headroom and enforces a strict 5GB RAM reserve specifically for Windows kernel tasks.
-* **85% CPU Ingress Throttle:** New server boot sequences are temporarily blocked if the host CPU utilization exceeds 85%. This prevents boot-spikes from tanking the tick rates of your already-running servers.
+> **The maximum delay is a limit, not a promise to wait forever.** Maintenance can proceed when it expires even if players remain. A zero delay does not provide a waiting period.
 
----
+Player-aware scheduling is only as useful as the game's available player information. For an API-linked Satisfactory server, stale/unavailable API counts are treated conservatively during the configured waiting period; that does not make every unsupported game's player count reliable.
 
-## 🔗 Process Rebinding
-If Synix is accidentally closed or updated while game servers (or SteamCMD downloads) are actively running, reopening Synix initiates process rebinding.
+Review activity messages and notify players before scheduled work.
 
-The engine queries active OS PID handles, matches the binary names to their `{Identity}` configurations, and silently restores live monitoring without interrupting active players or stopping background downloads.
+## Watchdog recovery
+
+The watchdog monitors tracked server processes and can initiate configured recovery after an unexpected exit or detected problem.
+
+Use **Stop** or **Restart** in Synix for intentional lifecycle actions. Killing a server in Task Manager or stopping it through an unrelated tool can look like a crash and trigger recovery.
+
+Recovery checks and timing vary with server state and launch behavior. Do not assume one fixed timeout covers every game, or that a query failure proves the game process crashed.
+
+If a server repeatedly restarts, stop it through Synix, inspect the latest game log, and fix the underlying configuration/runtime/mod problem before trying again.
+
+## Resource checks
+
+Synix checks resource pressure before certain launches to reduce the risk of overloading the host. These checks do not allocate a hard CPU/RAM container or guarantee that Windows cannot run out of resources later.
+
+Leave enough memory and disk space for Windows, the game, updates, and backups. A configured Minecraft memory limit is a game/runtime setting, not a universal limit for all server processes.
+
+## Reopening Synix and background operation
+
+Synix can recover ownership of recognized running processes when reopened. Do not start a second copy of a server just because the dashboard is still checking existing processes.
+
+Optional background-agent settings support monitoring at Windows sign-in. Do not confuse closing a child window, minimizing the main window, and explicitly exiting the application. Review the configured behavior and any exit prompt.
+
+Scheduled work requires the relevant Synix process/agent and Windows session to be available. A sleeping, shut-down, or offline PC cannot perform normal scheduled downloads or restarts.
+
+## External deployments
+
+Some games own virtual machines or other deployment services. In particular, Dune's launcher process does not reliably represent the running battlegroup. See [Dune: Awakening Server Guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide) instead of applying ordinary process-watchdog assumptions.
+
+For notifications, see [Discord Notifications](https://github.com/ubidzz/Synix-Control-Panel/wiki/Discord-Notifications).

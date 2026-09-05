@@ -1,46 +1,44 @@
-# 🏜️ Dune: Awakening Dedicated Server Guide
+# Dune: Awakening Server Guide
 
-Because *Dune: Awakening* runs a massive, multi-map world architecture powered by a PostgreSQL database, it requires specialized engine execution rules. Synix natively automates this complex setup, but there are strict hardware and account requirements you must meet before deployment.
-
----
-
-## 🖥️ System & Hardware Requirements
-Dune: Awakening is significantly heavier than standard game servers. Synix runs a pre-install validation check and will **block deployment** if your hardware does not meet these minimums:
-
-* **Operating System:** Windows 10/11 Pro, Enterprise, or Education (Windows Home is **not** supported because it lacks Hyper-V).
-* **Processor:** AVX2-compatible processor (e.g., Intel Core i5-8400 / AMD Ryzen 5 1600 or newer).
-* **Virtualization:** Intel VT-x or AMD-V must be enabled in your motherboard's BIOS/UEFI.
-* **Memory:** Minimum 20 GB of RAM for the server alone. (Synix requires at least 24 GB of total system RAM to allow for Windows kernel overhead).
-* **Storage:** 100 GB SSD required.
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME GUIDE** · v1.0.24
 
 ---
 
-## 🔑 The Funcom Self-Host Token
-Before you can start your battlegroup, you must generate a unique authentication token.
+Dune is an **external deployment**, not a conventional single server executable. Synix can install/update its files, back up the selected installation folder, and launch the official deployment tool. The game owns its virtual machines and battlegroup state.
 
-1. You must own a copy of Dune: Awakening on Steam and have launched the game client at least once.
-2. Navigate to the official account portal: `https://account.duneawakening.com/`.
-3. Sign in with your Steam account and generate a **Self-Host Service Token**.
-4. Treat this token like a password; do not share it publicly. Keep it copied to your clipboard for when you launch your server.
+## Check prerequisites
 
----
+The Synix profile checks for at least **24 GB total system RAM**, AVX2, hardware virtualization, Hyper-V, and a supported Professional-or-higher Windows edition.
 
-## 🚀 Installation via Synix
-Because Dune utilizes its own internal launcher structure (`battlegroup.bat`), Synix automatically disables standard batch file creation and enforces custom execution rules.
+Funcom's [official self-hosting guide](https://duneawakening.com/self-hosted-servers/) lists the current game requirements, token process, networking, and deployment steps. Its memory requirement depends on how many game servers/maps the battlegroup runs. Check that guide before changing Windows features or buying hardware.
 
-1. Open Synix **Settings** (gear icon) and enable **Run as Administrator**. (Dune: Awakening dedicated launchers require Administrator privileges to execute their virtualization scripts properly).
-2. Go to the **SteamCMD** tab and download the **Dune: Awakening** server files. *(Ensure your installation path contains no spaces or illegal characters).*
-3. Return to the dashboard and click ``Server Actions -> Install Server``.
-4. Select **Dune: Awakening** from the game template dropdown.
-5. Click **Start Server**. Synix will display a warning reminding you to have your Funcom Self-Host Token ready.
-6. The Dune terminal will launch and prompt you to insert your token. 
+Synix does not silently enable virtualization or install Hyper-V.
 
----
+## Install and launch
 
-## 🌐 Port Forwarding for Dune
-If you want players outside of your local network to join your battlegroup, you must forward the following ports on your router:
+1. Add a new **Dune: Awakening** server through the normal Synix setup workflow.
+2. Review the detected requirements, installation folder, and profile warning.
+3. Save and Start the entry.
+4. Synix launches the official **battlegroup.bat** tool with an administrator permission prompt because that deployment requires elevation.
+5. Follow the official tool's **initial-setup** process and provide your self-host token when requested.
+6. Complete the VM, networking, and battlegroup configuration in the game's tooling.
 
-* **Game Ports:** `7777` through `7810` -> UDP
-* **RMQ Port:** `31982` -> TCP
+You do not need to find an old SteamCMD tab or enable a global Run as Administrator setting just to follow these instructions. Elevation for the deployment tool is distinct from running every Synix-managed server as administrator.
 
-*Note: Because Dune dynamically spins up multiple map instances as needed, it requires a much larger port range (`7777-7810`) than typical game servers*. Ensure your router is forwarding the entire UDP range to your host machine's local LAN IP.
+## Token and networking
+
+Obtain the self-host token through the [official Funcom account portal](https://account.duneawakening.com/) using the eligibility/setup instructions in Funcom's guide. Keep it private.
+
+Funcom currently documents **UDP 7777–7810** for game servers and **TCP 31982** for RMQ. Follow the deployment's actual network layout and the official guide; the VM and host are not interchangeable forwarding targets.
+
+In the Synix catalog, the query field's `31982` value is deployment/RMQ metadata. It is not an ordinary A2S query endpoint.
+
+## Lifecycle and backup limits
+
+A launcher window closing is not proof that its VMs or battlegroup stopped. Use the official deployment controls to confirm running state and perform VM/battlegroup operations.
+
+Do not assume ordinary Synix process termination, query player counts, or watchdog recovery fully controls the game-owned deployment. The profile deliberately uses external lifecycle tracking and does not offer generated launch-file export.
+
+A Synix ZIP of the deployment folder is **not automatically a consistent database/VM backup**. Use the game's supported backup/shutdown procedures for its actual persistent data and verify recovery before relying on it.
+
+Implementation reference: [Dune profile](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.24/SynixApp/Database/GameDefinitions/dune-awakening/dune-awakening.game.json).
