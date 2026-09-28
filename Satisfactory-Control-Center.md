@@ -1,6 +1,6 @@
 # Satisfactory Control Center
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME GUIDE** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME GUIDE** · v1.0.25
 
 ---
 
@@ -20,7 +20,7 @@ Synix's template includes supported configuration files under `FactoryGame\Saved
 
 ## 2. Connect with one button
 
-1. Keep the server running with **`-NewConsole`**. New v1.0.24 Satisfactory templates include this argument; check older or imported entries and restart through Synix if you add it.
+1. Keep the server running with **`-NewConsole`**. Satisfactory templates introduced in v1.0.24 include this argument; check older or imported entries and restart through Synix if you add it.
 2. Run Synix and the server with the same Windows permission level, preferably both as a normal user.
 3. Select the server in Synix.
 4. Open **Server Options → Satisfactory Control Center → Connect API**.
@@ -98,4 +98,4 @@ Capture uses fresh output after the command, not an arbitrary old token found in
 
 If connection fails, inspect the specific message before trying again. Never post the token line when requesting help.
 
-Implementation reference: [Satisfactory integration source](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.24/SynixApp/ServerHandler/Satisfactory).
+Implementation reference: [Satisfactory integration source](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.25/SynixApp/ServerHandler/Satisfactory).

@@ -1,101 +1,98 @@
 # Getting Started & Installation
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GET STARTED** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GET STARTED** · v1.0.25
 
----
-
-This guide covers official Synix v1.0.24 Windows x64 packages. The .NET 10 runtime is included; installing a separate .NET runtime is not required for these release packages. Game servers may have additional requirements.
+Synix is a local Windows desktop manager for personal game-server hosting. Official Windows x64 packages include the .NET 10 runtime. Games can still require their own Visual C++ packages, Java setup, accounts, agreements, or Windows features.
 
 ## Install Synix
 
-Choose one method. You do not need to install all three.
+Choose an official method:
 
-### WinGet
+| Method | Use |
+|---|---|
+| [SynixSetup.msi](https://github.com/ubidzz/Synix-Control-Panel/releases/latest) | Normal installer |
+| Standalone Synix Control Panel executable from the same release | Run the official self-contained application without the MSI workflow |
+| WinGet package **ubidzz.Synix** | Install/update the catalog's published Synix package |
 
-Open a normal, non-administrator PowerShell or Command Prompt window:
+For WinGet, use the exact package:
 
-```powershell
-winget install --exact --id ubidzz.Synix
-```
+~~~powershell
+winget install --id ubidzz.Synix --exact
+winget list --id ubidzz.Synix --exact
+winget upgrade --id ubidzz.Synix --exact
+~~~
 
-To check the installed version:
+WinGet availability can lag behind a GitHub release while its manifest is reviewed and published. The command installs the version available in that catalog, not necessarily a just-uploaded release.
 
-```powershell
-winget list --exact --id ubidzz.Synix
-```
+Do not bypass installer hash checks. See [Troubleshooting](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs) if a package is rejected.
 
-To upgrade when a newer package is available:
+Routine Synix/server management uses normal Windows permissions. Optional system changes or a particular game's deployment tool can require a separate Windows prompt.
 
-```powershell
-winget upgrade --exact --id ubidzz.Synix
-```
+## Update an existing installation
 
-The exact identifier avoids selecting a similarly named package. See Microsoft's [WinGet install documentation](https://learn.microsoft.com/en-us/windows/package-manager/winget/install) for command options. Do not bypass installer-hash failures; investigate or report them.
+1. Finish active installs, backups, restores, and maintenance.
+2. Stop servers when needed for an orderly application update.
+3. Close the old Synix instance normally, including an instance running from the folder you want to replace.
+4. Install the new official package or replace the standalone application.
+5. Reopen and check server entries, paths, and pending recovery messages.
 
-### Windows installer
+The MSI application normally installs under **%LocalAppData%/Programs/Synix**. Game-server data is separate.
 
-Download **SynixSetup.msi** from [official releases](https://github.com/ubidzz/Synix-Control-Panel/releases/latest), then open it.
+Older versions through 1.0.20 used an Inno installer named SynixSetup.exe. Moving from that installer to the MSI may require removing the old application entry first. Preserve **C:/Synix** and custom server locations; do not delete game data as part of an app-only update.
 
-The MSI installs for the current Windows user under `%LocalAppData%\Programs\Synix`, creates shortcuts, and registers the application in Windows' installed-apps list. Use the normal installer workflow; running the whole application as administrator is not required.
-
-### Standalone application
-
-Download **Synix.Control.Panel.exe** from the same official release page and run it from a folder you can write to.
-
-The executable is standalone, but your game servers and Synix data are stored separately. Moving or deleting the executable does not move or erase those files.
-
-## Upgrading from older releases
-
-If you installed **v1.0.20 or earlier using SynixSetup.exe**, uninstall that older application first, then install the MSI. The [v1.0.24 release guidance](https://github.com/ubidzz/Synix-Control-Panel/releases/tag/v1.0.24) explains the installer change. Keep a verified backup before an upgrade.
-
-An application upgrade and a game-server update are different operations. Synix's update control updates Synix; the selected server's update actions update that game.
-
-Stop servers and finish active downloads, backups, and transfers before maintenance on the control panel. Do not replace an executable that is still running.
+Windows security/reputation warnings are different from an installer hash mismatch. Read [security troubleshooting](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs) rather than disabling protection.
 
 ## Create your first server
 
-1. Open Synix and allow its SteamCMD dependency check to finish.
-2. Choose **Add Server**, then the option to create a new server.
-3. In **General**, enter a unique server name and select the game. Choose an edition, game version, or loader where offered.
-4. Review the enabled settings for security, world generation, networking, automation, and installation.
-5. Resolve the specific required-setting messages. The setup strip guides you through **Server details → Required settings → Review → Save server**; reviewing is optional and does not add another save requirement.
-6. Choose **Save Server**, select the new dashboard entry, and choose **Start**.
-7. Follow first-start guidance and watch **Activity & Diagnostics** while Synix installs or prepares the server.
-8. Finish any game-owned setup, then test joining locally before inviting outside players.
+1. Open Synix and let its initial setup finish.
+2. Choose **Add Server**, then create a server. Use [Import Existing Server](https://github.com/ubidzz/Synix-Control-Panel/wiki/Importing-Existing-Servers) if the files already exist.
+3. Select the game and a unique local server name. For Minecraft, choose the correct edition/version/runtime.
+4. Review the configuration pages and fill in the required settings.
+5. When step 2 is complete, open **step 3 — Review** in the setup strip.
+6. Read the current summary. Only then does **Save Server** become available. In edit mode it is **Save Changes**.
+7. Save, select the entry, and open **Readiness**.
+8. Start through Synix and follow the game's first-start prompts.
+9. Wait for the actual game to finish loading, then test locally before testing internet access.
+10. Create and verify a backup before adding mods or unattended maintenance.
 
-There is no separate SteamCMD tab you must visit to download every new server. The selected server's workflow handles supported installation steps. Saving an entry alone does not mean its game has finished installing.
+**Passing required checks does not skip Review.** Changing settings after review requires reviewing the current choices again.
 
-See [Server Readiness & First Start](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start), [Minecraft](https://github.com/ubidzz/Synix-Control-Panel/wiki/Minecraft-Server-Guide), or [Satisfactory](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center) for the next steps.
+Saving an entry is not proof the game is installed or ready for players. Readiness and the game's own logs explain the next action. A process can be running while a world is still loading.
 
-## Where files are stored
+## Setup pages
 
-| Location | Purpose |
+General, Security, World Generation, Network & RCON, Automation, Discord, and Install & Launch show fields applicable to the selected profile.
+
+Beginner mode simplifies the interface; Advanced mode exposes additional technical choices. Neither bypasses validation or replaces the required review.
+
+Seed generation is available for supported games. Changing the seed does not regenerate an already existing world. Use a new world or the game's supported procedure when a fresh world is intended.
+
+See [Server Configuration & Dashboard](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard) for the complete setup workflow.
+
+## Where data is stored
+
+| Default location | Purpose |
 |---|---|
-| `%LocalAppData%\Programs\Synix` | MSI-installed application files |
-| `C:\Synix` | Main Synix data and server workspace |
-| `C:\Synix\SteamCMD` | Shared SteamCMD installation |
-| `C:\Synix\Games\<game>\<server>` | Default game-server installation folders |
-| `C:\Synix\BackupGames` | Default backup root; use Open Backup Folder to find the selected server's archives |
-| `C:\Synix\SynixData\logs` | Synix text logs and crash diagnostics |
+| C:/Synix | Main managed data tree |
+| C:/Synix/SteamCMD | Shared SteamCMD installation/download tooling |
+| C:/Synix/Games | Default per-game/per-server installations |
+| C:/Synix/BackupGames | Default rolling server backups |
+| C:/Synix/SynixData/servers.json | Saved Synix server entries and protected values |
+| C:/Synix/SynixData/AddOns | Server-scoped add-on bookkeeping and recovery files |
+| C:/Synix/SynixData/logs | Synix diagnostic logs |
 
-Names may be sanitized for Windows paths. Custom install and backup locations can be on other drives. Some games also store saves outside their installation folder; check the game's own documentation and the [backup coverage notes](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers).
+Custom paths can differ. Use **Open Server Folder** and **Open Backup Folder** instead of guessing a subfolder name.
 
-Synix also uses normal Windows per-user settings and supporting files. It is not accurate to say that nothing is ever written to AppData or the registry.
+Games may store saves outside their installation. Synix also uses ordinary Windows application settings; the data tree is not a sandbox containing every file any game can write.
 
-A server identity helps organize entries and paths; it is **not a security container or virtual machine**. Two servers still need separate writable folders and non-conflicting ports.
+## Uninstall safely
 
-## Uninstall without losing your servers
+Removing the application and deleting game-server data are separate decisions.
 
-For an MSI or WinGet installation, use Windows **Settings → Apps**, or:
+Before uninstalling or deleting a server, stop it and preserve wanted worlds, configuration, add-on recovery data, and backups. Review each deletion confirmation, especially any option to include backups. Do not manually delete the shared C:/Synix tree as an app-uninstall shortcut.
 
-```powershell
-winget uninstall --exact --id ubidzz.Synix
-```
+For another PC/account, use [Backups, Restore & Transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers), including separate copies of external paths.
 
-For the standalone version, close Synix and remove only the executable if you no longer need it.
+## Next steps
 
-> **Do not delete C:\Synix as an uninstall step.** It can contain your server worlds, configurations, saved connections, and backups. Keep custom server folders too. Delete server data only as a separate, deliberate decision after verifying your backups.
-
-## Windows security warnings
-
-WinGet availability does not mean the installer is code-signed or that Windows will never warn. See [Troubleshooting & FAQs](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs) for the difference between SmartScreen, Smart App Control, and an antivirus detection.
+[First-start checks](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start) · [Game List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List) · [Networking](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding) · [Mods & Plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins) · [Troubleshooting](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs)

@@ -1,6 +1,6 @@
 # Troubleshooting & FAQs
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **HELP & SUPPORT** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **HELP & SUPPORT** · v1.0.25
 
 ---
 
@@ -14,11 +14,11 @@ Official packages include .NET 10. A missing game runtime is different from a mi
 
 If replacing an existing executable fails with access denied, close the running Synix application normally, including any active instance using that output path, and retry. Check folder access and security-software messages if it continues. Do not delete server data or disable security software as a generic fix.
 
-For WinGet hash errors, stop and report the mismatch rather than using an option to ignore it.
+For WinGet hash errors, stop rather than using an option to ignore the mismatch. The manifest must identify the same version and final installer bytes as the URL. If you are preparing a release, compare PackageVersion, InstallerUrl, and InstallerSha256; an old release URL or a replaced asset can invalidate the expected hash.
 
 ## SmartScreen, Smart App Control, and antivirus
 
-Synix v1.0.24's release packages are unsigned. These warnings are not all the same:
+Windows trust, reputation, and antivirus messages are not all the same. Verify the official release and the exact warning before proceeding:
 
 - **SmartScreen:** A reputation warning may offer **More info → Run anyway**. Only consider proceeding after verifying the official source and deciding that you trust the file. Managed Windows policies can remove that option.
 - **Smart App Control:** May block an app when Windows cannot establish sufficient trust. There is no individual-app bypass comparable to SmartScreen's Run anyway option.
@@ -63,6 +63,41 @@ EOS-only and some crossplay modes can show **N/A** or hide unsupported actions. 
 
 For Minecraft, check the edition and command/management channel. For Satisfactory, follow the [local API connection guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center).
 
+## Save Server / Save Changes stays disabled
+
+Required settings passing completes step 2, not the entire setup. Open **step 3 — Review** and read the current summary. Save unlocks after that summary is shown. Editing settings afterward requires another review.
+
+If Review is still unavailable, read the validation message and complete the highlighted requirement. See [Dashboard & setup](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard).
+
+## A config edit did not appear in Synix
+
+1. Check that you edited the selected server's active configuration file, not a template or another installation.
+2. Stop the server, reopen the file in Synix, and click **Save Changes**.
+3. Confirm the save completed without a file-change, validation, or persistence error.
+4. Reopen Configure and check the field again.
+
+Synix syncs only fields mapped by that game's exact file/section/key definition. It does not put every arbitrary mod setting in servers.json. Saving can reconcile drift even when no text was changed. Both ARKs have common-field mappings; an identically named key in a different INI section is not the same binding.
+
+A change made in an external editor does not trigger a universal live watcher. Minecraft additionally re-reads supported properties on stopped Refresh and before setup/start.
+
+See [Configuration Editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor) before repairing/resetting the file.
+
+## How do I import a mod without filling out Import locations?
+
+Click **Import ZIP / folder** first, choose your downloaded ZIP/mod file or extracted folder, and review the detected destination.
+
+If no route is recognized, use **Mod support & setup** and the game-author instructions to confirm a destination. Do not guess. The advanced location editor is optional configuration, not the starting point.
+
+For ARK, reading a package discovers supported provider IDs; ARK downloads them on start. It is not an offline content upload. For Minecraft, use Import Server Pack for a complete pack; a CurseForge client manifest alone is insufficient.
+
+See [Mods & Plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins), [ARK](https://github.com/ubidzz/Synix-Control-Panel/wiki/ARK-Mods-and-Provider-IDs), and [Minecraft](https://github.com/ubidzz/Synix-Control-Panel/wiki/Minecraft-Server-Guide).
+
+## Why is a game's mod support marked Needs verification?
+
+The catalog has not established a reliable server-specific method yet. It does not say that the game cannot be modded. Documented methods, automatic import rules, and live game tests are separate.
+
+See [Game Mod Support](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) for the methods, dates, references, and evidence gaps.
+
 ## Satisfactory command runs but the token is not saved
 
 Use **Connect automatically** and read its result. Check `-NewConsole`, matching Windows permissions, an empty command input, a responsive server, writable game logs, and complete fresh output.
@@ -84,6 +119,20 @@ Use **Server Options → Open Backup Folder**, then check **Settings → Backups
 Older backups remain in the old root after changing locations. Retention can remove older archives when new backups are created. See [Backups, Restore & Transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers).
 
 Do not restore by extracting a ZIP over a running game.
+
+## Backup/update failed and the server did not start
+
+This is intentional when that step was requested before launch. Correct the actual backup destination, free-space, access, download, or update problem, then retry.
+
+A custom backup destination is not silently replaced with a default. A locked old archive during retention can produce a warning while the newly completed backup remains available; read the result to distinguish cleanup from creation failure.
+
+## Restore says files are restored but settings are not synchronized
+
+The restored files are already active, but Synix could not finish updating its saved entry. Start stays blocked, and the previous installation/recovery record is retained.
+
+Correct the reported problem and retry Start. Synix retries synchronization before other startup work. Do not delete recovery folders or repeatedly extract the ZIP over the installation.
+
+See [Workflow Safety & Recovery](https://github.com/ubidzz/Synix-Control-Panel/wiki/Workflow-Safety-and-Recovery).
 
 ## Why is some text still English?
 

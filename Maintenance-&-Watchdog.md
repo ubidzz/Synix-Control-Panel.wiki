@@ -1,6 +1,6 @@
 # Maintenance & Watchdog
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **MANAGE & MAINTAIN** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **MANAGE & MAINTAIN** · v1.0.25
 
 ---
 
@@ -13,6 +13,8 @@ Configure these per server under **Automation**.
 - **Backup on Start** creates a stopped-server backup before applicable launches.
 - **Update on Start** runs the supported game update check before launch.
 - Crash-recovery starts deliberately skip the normal backup routine.
+
+A requested backup must succeed before update or launch continues. A requested update must also succeed before launch. A failure leaves the server stopped and identifies the step needing attention; the same rule applies to scheduled maintenance. An unavailable custom backup folder is not silently replaced with a default.
 
 A Synix application update is separate from an individual game's update. SteamCMD validation can redownload managed game files; back up modifications first instead of assuming every customized file will remain untouched.
 
@@ -63,5 +65,7 @@ Scheduled work requires the relevant Synix process/agent and Windows session to 
 ## External deployments
 
 Some games own virtual machines or other deployment services. In particular, Dune's launcher process does not reliably represent the running battlegroup. See [Dune: Awakening Server Guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide) instead of applying ordinary process-watchdog assumptions.
+
+For incomplete operations and restore retry behavior, see [Workflow Safety & Recovery](https://github.com/ubidzz/Synix-Control-Panel/wiki/Workflow-Safety-and-Recovery).
 
 For notifications, see [Discord Notifications](https://github.com/ubidzz/Synix-Control-Panel/wiki/Discord-Notifications).

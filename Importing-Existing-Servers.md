@@ -1,6 +1,6 @@
 # Importing Existing Servers
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GET STARTED** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GET STARTED** · v1.0.25
 
 ---
 
@@ -21,7 +21,7 @@ Importing registers that installation. It is different from installing into a ne
 2. Let Synix inspect it for supported executables.
 3. Select or confirm the matching profile and edition.
 4. Give the entry a unique name and review the detected settings.
-5. Finish importing, open **Configure**, and check anything that was not detected.
+5. Finish importing, open **Configure**, and check anything that was not detected. Complete the current step 3 Review before saving any setup changes.
 6. Open **Readiness**, then perform a controlled first launch through Synix.
 7. Confirm the expected world/session, players' connection details, and backups.
 
@@ -38,6 +38,12 @@ Choose the correct Java/Bedrock edition and, for Java, the existing loader and c
 Check the installation root and executable named by the selected profile. Do not rename an unrelated binary just to satisfy detection, and do not run an arbitrary downloaded script to make the import pass.
 
 If the installation is a customized layout that Synix does not support, report the game, layout, and redacted startup requirements through [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues).
+
+## Configuration and add-ons after import
+
+Import does not prove that every shared field or add-on was identified. Use the [Configuration Editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor) to review/save mapped common settings, and [Mod & Plugin Manager](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins) to inspect supported installed content.
+
+Previously installed files do not automatically acquire a Synix rollback record. Keep the original backup before applying a new runtime, pack, or configuration repair.
 
 ## Moving an entire Synix setup
 

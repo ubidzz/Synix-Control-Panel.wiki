@@ -1,6 +1,6 @@
 # Backups, Restore & Transfers
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **MANAGE & MAINTAIN** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **MANAGE & MAINTAIN** · v1.0.25
 
 ---
 
@@ -40,9 +40,19 @@ Use the selected server's Open Backup Folder action rather than guessing its sub
 
 A disk failure can destroy both a server and its backups if they are on the same disk. Keep another verified copy of important saves.
 
+## Backup failures and cleanup
+
+A configured custom destination must be available and writable. Synix reports an error rather than silently switching to the default root.
+
+The new archive and integrity receipt are completed before retention runs. Cleanup does not select the just-created backup, even if an older archive has a future timestamp. A locked old archive produces a warning without deleting the new backup.
+
+An incomplete backup does not count as success. When Backup on Start or a maintenance backup was requested, failure prevents the following update/start. Manual failures are also shown in the dashboard and Minecraft Control Center.
+
+See [Workflow Safety & Recovery](https://github.com/ubidzz/Synix-Control-Panel/wiki/Workflow-Safety-and-Recovery) for the shared failure behavior.
+
 ## Verify and restore
 
-Use the **Restore** backup workflow in Server Options where available.
+Use the backup restore workflow in Server Options where available, or **Minecraft Control Center → Backups**. Full-server restore entry points share the same recovery and settings-completion path.
 
 1. Stop the server and make a separate copy of anything newer you may need.
 2. Select the correct archive for the correct server.
@@ -55,6 +65,18 @@ Use the **Restore** backup workflow in Server Options where available.
 An integrity check detects unexpected changes relative to a receipt; it does not prove that the game saved a healthy world or that the archive came from a trusted person.
 
 Do not extract a ZIP over a running server as a shortcut. Do not delete recovery/rollback files after an interrupted restore until you have investigated the recovery message.
+
+## Restore also refreshes Synix's settings
+
+After activating the restored files, Synix reads the game's mapped common settings into its saved entry. This can include names, passwords, ports, worlds, and player limits where supported. It does not guess unknown keys or rewrite restored configs merely to read them.
+
+Minecraft additionally refreshes runtime information and marks older workspace change records as replaced by the backup. They remain visible but cannot be undone against the restored files.
+
+If settings cannot be saved, the result is **partially complete**: the files are restored but Synix's settings are not yet synchronized. The previous installation and recovery record are retained, and Start is blocked.
+
+Correct the reported problem and retry Start; synchronization is retried before launch validation, updates, or startup. Reopening Synix does not discard pending recovery. Do not delete recovery files to clear the warning.
+
+An interruption before file activation completes follows the original-folder recovery path. Read the specific message rather than manually mixing old and restored folders.
 
 ## Export an entire Synix setup
 

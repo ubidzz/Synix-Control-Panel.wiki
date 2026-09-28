@@ -1,6 +1,6 @@
 # Dune: Awakening Server Guide
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME GUIDE** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME GUIDE** · v1.0.25
 
 ---
 
@@ -10,7 +10,7 @@ Dune is an **external deployment**, not a conventional single server executable.
 
 The Synix profile checks for at least **24 GB total system RAM**, AVX2, hardware virtualization, Hyper-V, and a supported Professional-or-higher Windows edition.
 
-Funcom's [official self-hosting guide](https://duneawakening.com/self-hosted-servers/) lists the current game requirements, token process, networking, and deployment steps. Its memory requirement depends on how many game servers/maps the battlegroup runs. Check that guide before changing Windows features or buying hardware.
+Funcom's [official self-hosting guide](https://duneawakening.com/en/news/dedicated-server-how-to-guide) lists the current game requirements, token process, networking, and deployment steps. Its memory requirement depends on how many game servers/maps the battlegroup runs. Check that guide before changing Windows features or buying hardware.
 
 Synix does not silently enable virtualization or install Hyper-V.
 
@@ -29,7 +29,7 @@ You do not need to find an old SteamCMD tab or enable a global Run as Administra
 
 Obtain the self-host token through the [official Funcom account portal](https://account.duneawakening.com/) using the eligibility/setup instructions in Funcom's guide. Keep it private.
 
-Funcom currently documents **UDP 7777–7810** for game servers and **TCP 31982** for RMQ. Follow the deployment's actual network layout and the official guide; the VM and host are not interchangeable forwarding targets.
+The v1.0.25 Synix profile stores **7777** as its default game-port field and **31982** as the deployment/RMQ field. These two values are not a complete VM/battlegroup forwarding checklist. Use Funcom's current official guide for the required port ranges, protocols, and deployment topology; the VM and host are not interchangeable forwarding targets.
 
 In the Synix catalog, the query field's `31982` value is deployment/RMQ metadata. It is not an ordinary A2S query endpoint.
 
@@ -41,4 +41,4 @@ Do not assume ordinary Synix process termination, query player counts, or watchd
 
 A Synix ZIP of the deployment folder is **not automatically a consistent database/VM backup**. Use the game's supported backup/shutdown procedures for its actual persistent data and verify recovery before relying on it.
 
-Implementation reference: [Dune profile](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.24/SynixApp/Database/GameDefinitions/dune-awakening/dune-awakening.game.json).
+Implementation reference: [Dune profile](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/SynixApp/Database/GameDefinitions/dune-awakening/dune-awakening.game.json).

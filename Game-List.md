@@ -1,29 +1,35 @@
 # Game List
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME CATALOG** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME CATALOG** · v1.0.25
 
----
+This reference is generated from the **227 built-in game definitions** in the released v1.0.25 source. Minecraft also offers Bedrock through its edition selector; it is not a second definition row.
 
-This table is generated from the **227 built-in game-definition files** in the v1.0.24 source reviewed on September 5, 2026. Minecraft also offers a **Bedrock edition selection** within its setup workflow; it is not a second definition row here.
+Use **Add Server → Game Support Catalog** for the installed build's capabilities and verification information. Use [Game Mod Support](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) for documented mod/plugin methods across the same catalog.
 
-Use **Add Server → Game Support Catalog** to inspect the installed build's capabilities and local verification results. Definitions can change in later versions.
+## Definitions are not certifications
 
-## Read this before using the port numbers
+A definition describes installation, executable, defaults, configuration, and supported controller behavior. It is not proof that every feature has been tested on every game version or PC.
+
+The bundled verification file contains historical records for **33 games**. By category it has 33 install, 28 start, 29 stop, 28 monitoring, 26 configuration, and 18 argument records. Those records were collected across multiple Synix versions; the file was exported September 9, 2026. This wiki update does not reclassify them as new v1.0.25 live tests.
+
+Local verification results can differ. “Not verified yet” means no applicable recorded result, not necessarily that the game is broken.
+
+## Read the port columns correctly
 
 - These are **Synix template defaults**, not independently certified requirements for every current game version.
-- The query column shows the stored query-field value. A number does not prove that a compatible query service exists or that the port must be forwarded.
-- **An asterisk (*) means the definition does not enable the normal query flag.** Other game-specific monitoring may still exist.
-- Steam login says whether the profile requests authenticated SteamCMD access. Account ownership, availability, and other game requirements can still apply.
-- A dash in Steam AppID means the profile does not use a Steam AppID for this installation workflow.
-- A listed game is not a promise that all install/start/stop/monitoring operations have been tested on every PC.
+- The query column is a stored field. A number does not prove that a compatible query service is listening or that you should forward it.
+- **An asterisk (*) means the normal query flag is not enabled in that definition.** Other game-specific monitoring may still exist.
+- Steam login indicates whether the profile requests authenticated SteamCMD access. Ownership/account/game requirements can still apply.
+- A dash for Steam AppID means this profile does not use one for installation.
+- The real saved configuration, selected edition, and game's official instructions take precedence over copying this table.
 
-For example, Satisfactory's legacy query-field default is not a reason to open an extra port for Synix's [local API integration](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center). Dune's query-field value is its RMQ deployment port; follow the [Dune guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide).
+Satisfactory's legacy query-field value is not an extra forwarding requirement for the [local API integration](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center). Dune's query field is RMQ deployment metadata; follow the [Dune guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide).
 
-See [Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding) before changing firewall or router settings.
+See [Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding) before changing router/firewall settings.
 
 ## Built-in definitions
 
-| Game | Steam AppID | Game port default | Query field default | Profile requests Steam login |
+| Game | Steam AppID | Game port | Query field | Steam login requested |
 |---|---|---|---|---|
 | 7 Days to Die | 294420 | 26900 | 26900 | No |
 | Abiotic Factor | 2857200 | 7777 | 27015 | No |
@@ -253,10 +259,50 @@ See [Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel
 | Zero World | 2070070 | 7777 | 27015 * | No |
 | Zombie Panic! Source | 17505 | 27015 | 27015 | No |
 
-## Corrections and new games
+## Historical verification detail
 
-The source of this table is the [built-in definition library](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.24/SynixApp/Database/GameDefinitions).
+A check means that category has a bundled record. It does not imply every other category passed, and it does not certify mod combinations or internet connectivity.
 
-If a profile needs correction, report the affected game/version, operation, redacted error, and official dedicated-server documentation through [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues). Do not supply passwords, tokens, or private server files.
+| Game | Install | Start | Stop | Monitoring | Configuration | Arguments |
+|---|---|---|---|---|---|---|
+| 7 Days to Die | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Abiotic Factor | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Action: Source | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Age of Chivalry | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Airmen | Recorded | — | — | — | — | — |
+| Alien Swarm: Reactive Drop | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| America's Army: Proving Grounds | Recorded | — | Recorded | — | — | — |
+| American Truck Simulator | Recorded | — | — | — | Recorded | — |
+| Angels Fall First | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Archean | Recorded | Recorded | Recorded | Recorded | — | — |
+| ARK: Survival Ascended | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| ARK: Survival Evolved | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Arma 3 | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Arma Reforger | Recorded | Recorded | Recorded | Recorded | — | — |
+| ASTRONEER | Recorded | — | — | — | — | — |
+| Atlas | Recorded | — | — | — | — | — |
+| Conan Exiles | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Craftopia | Recorded | Recorded | Recorded | Recorded | Recorded | — |
+| Dysterra | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Eco | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Empyrion - Galactic Survival | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Enshrouded | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Foundry | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| HumanitZ | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Icarus | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Minecraft | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Palworld | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Rust | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Satisfactory | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Soulmask | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Subsistence | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
+| Valheim | Recorded | Recorded | Recorded | Recorded | — | Recorded |
+| Windrose | Recorded | Recorded | Recorded | Recorded | Recorded | Recorded |
 
-See [Development & Game Definitions](https://github.com/ubidzz/Synix-Control-Panel/wiki/Development-and-Game-Definitions) for the contribution workflow.
+## Sources and corrections
+
+[Definition library](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.25/SynixApp/Database/GameDefinitions) · [Bundled verification records and dates](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/SynixApp/Database/GameDefinitions/game-verification.json)
+
+Report the game/version, affected operation, redacted error, and authoritative dedicated-server reference through [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues). Do not include credentials or private server files.
+
+See [Development & Game Definitions](https://github.com/ubidzz/Synix-Control-Panel/wiki/Development-and-Game-Definitions) for contribution and verification rules.

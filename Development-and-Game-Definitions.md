@@ -1,6 +1,6 @@
 # Development & Game Definitions
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **DEVELOPMENT** · v1.0.24
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **DEVELOPMENT** · v1.0.25
 
 ---
 
@@ -27,7 +27,7 @@ Use the repository's project/solution files and .NET 10 SDK when building from s
 
 ## Adding or correcting a game profile
 
-Start with the [Game Definition Library instructions](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.24/SynixApp/Database/GameDefinitions/README.md).
+Start with the [Game Definition Library instructions](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/SynixApp/Database/GameDefinitions/README.md).
 
 A definition supplies supported executable and download information, Steam AppID/login requirements, arguments, ports, configuration behavior, runtime prerequisites, and controller capabilities.
 
@@ -45,19 +45,47 @@ Definitions select approved built-in behavior; they cannot dynamically load arbi
 
 ## Add-on definitions
 
-Read the [Mod-system library](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.24/SynixApp/Database/ModSystems). Document whether a workflow installs local files, manages provider IDs, or only detects content.
+Read the [Mod-system library](https://github.com/ubidzz/Synix-Control-Panel/tree/v1.0.25/SynixApp/Database/ModSystems). Document whether a workflow installs local files, manages provider IDs, or only detects content.
 
 Do not describe external catalog links as automatic package/dependency installation.
 
+## Configuration mappings and recovery
+
+Shared settings are synchronized using explicit game/file/section/key bindings. When adding a field, cover both Synix-to-config generation and config-to-Synix Save/restore behavior where appropriate. Do not match arbitrary identical key names across unrelated files.
+
+Preserve unknown settings, encoding, comments, and external-edit detection. Protect credentials in Synix storage and test failure rollback without exposing secrets in fixtures/logs.
+
+Read [Server workflow safety](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/SynixApp/SynixEngine/Lifecycle/WORKFLOWS.md). Requested backup/update failures must block later launch steps. Restore completion must retain recoverable state until saved settings agree with restored files.
+
+## Mod support is separate from import rules
+
+The **game-mod-support.modsupport.json** catalog records documentation evidence, methods, review dates, and sources for every built-in game. **Documented** must not mean “automatic installer” or “live-tested.” **NeedsVerification** must not be presented as unsupported.
+
+The **.modsystem.json** profiles define concrete file-import or provider-ID behavior. Built-in profiles are compiled resources; validated external mod-system overrides and server-scoped import locations are separate from adding new compiled game definitions.
+
+Import review must explain compatibility, exact destinations, activation, and recovery. Never execute a downloaded package to discover its metadata, guess a provider identity, or claim a generic file copy performs every game's registration.
+
+Rust's framework installation and individual plugin import are separate workflows; the released Mod & Plugin Manager does manage supported local plugins.
+
 ## Translations
 
-Follow the [localization instructions](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.24/SynixApp/Localization/README.md).
+Follow the [localization instructions](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/SynixApp/Localization/README.md).
 
 Update the neutral English resources and supported translated catalogs together. Preserve format placeholders. Translate user-facing labels and explanations, not game commands, config keys, tokens, file paths, or output-recognition markers.
 
 Help and technical text-log/support-report contents intentionally remain English.
 
 ## Testing and release documentation
+
+The GitHub Windows test workflow restores and builds the test project in Release, then runs it. From the repository root, the equivalent commands are:
+
+~~~powershell
+dotnet restore "SynixApp/Tests/Synix.Tests.csproj"
+dotnet build "SynixApp/Tests/Synix.Tests.csproj" --configuration Release --no-restore
+dotnet test "SynixApp/Tests/Synix.Tests.csproj" --configuration Release --no-build --logger "trx;LogFileName=synix-tests.trx" --results-directory "TestResults"
+~~~
+
+Use a supported Windows/.NET 10 development environment. Some live-server integration checks are opt-in and need their documented setup; a skipped live check is not a passed live check.
 
 Choose tests for the affected feature and run the release-readiness checks appropriate to the change. Do not substitute a successful build or MSI install for a real game lifecycle test.
 
@@ -68,5 +96,21 @@ Before publishing a release:
 - Exercise affected server workflows and failure/recovery paths.
 - Update the wiki pages that explain changed user-visible behavior.
 - Never include real tokens, credentials, or private test logs in fixtures, issues, or documentation.
+
+### CI and publish troubleshooting
+
+A failed GitHub check can be a test, build, security alert, or infrastructure failure. Read the failing job and its exact log/TRX artifact. Push and pull-request runs may exercise different commits/merge state. Do not disable a test or dismiss a security alert merely to turn a check green.
+
+A successful application build followed by a failed **GenerateBundle** publish is not necessarily a compilation failure. If access to the output executable is denied, close the application running from that exact output path, then check folder permissions and security/sync-software messages. Do not delete game data or force-kill unrelated server processes.
+
+### Release assets and WinGet
+
+Publish the intended stable self-contained Windows x64 build, then package and test the complete installer payload. Confirm the actual release version, product identity, upgrade behavior, and official asset URLs.
+
+For WinGet, **PackageVersion**, **InstallerUrl**, and **InstallerSha256** must describe the same final published asset. Hash the bytes served by that exact URL after upload, not an earlier local build. Replacing an asset can invalidate an already-created manifest.
+
+Do not bypass an installer hash mismatch. Correct the version/URL/hash and retest. Code signing, hash matching, manifest validation, package installation, and game compatibility are different checks.
+
+A valid manifest can still wait on fork synchronization, repository review, or the WinGet publication service. A general publish-pipeline health badge is not by itself a Synix application-test failure; inspect the package PR's specific checks and maintainer messages.
 
 Report corrections through [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues), including official references and redacted reproduction steps.

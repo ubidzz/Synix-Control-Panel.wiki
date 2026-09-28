@@ -1,70 +1,69 @@
-# Synix Control Panel Wiki
+# Synix Control Panel
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ubidzz/Synix-Control-Panel/v1.0.24/SynixApp/Images/SyniX%20logo%20with%20glowing%20accents.png" alt="Synix Control Panel logo" width="144" />
+  <img src="https://raw.githubusercontent.com/ubidzz/Synix-Control-Panel/v1.0.25/SynixApp/Images/SyniX%20logo%20with%20glowing%20accents.png" alt="Synix Control Panel logo" width="144" />
 </p>
 
-<p align="center"><strong>Easy personal game-server hosting on Windows.</strong><br />
-Install, configure, monitor, and maintain your servers from one local desktop workspace.</p>
+Easy personal game-server hosting on Windows. This wiki covers the released **v1.0.25** application and its built-in game definitions.
 
-<p align="center">
-  <a href="https://github.com/ubidzz/Synix-Control-Panel/releases/latest"><strong>Download Synix</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/ubidzz/Synix-Control-Panel/wiki/Release-v1.0.24">What's new in v1.0.24</a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/ubidzz/Synix-Control-Panel/issues">Get help</a>
-</p>
+[Download Synix](https://github.com/ubidzz/Synix-Control-Panel/releases/latest) · [What's new in 1.0.25](https://github.com/ubidzz/Synix-Control-Panel/wiki/Release-v1.0.25) · [Report a problem](https://github.com/ubidzz/Synix-Control-Panel/issues)
 
----
+## Start here
 
-## Find your starting point
+| What you want to do | Start with |
+|---|---|
+| Install Synix and create your first server | [Getting Started & Installation](https://github.com/ubidzz/Synix-Control-Panel/wiki/Getting-Started-&-Installation) |
+| Bring an existing server into Synix | [Importing Existing Servers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Importing-Existing-Servers) |
+| Find out why a server is not ready | [Server Readiness & First Start](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start) |
+| Change settings and keep Synix's display in sync | [Configuration Editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor) |
+| Add a downloaded mod ZIP or folder | [Mods & Plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins) |
+| Recover files, worlds, or an interrupted operation | [Backups, Restore & Transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers) and [Workflow Safety & Recovery](https://github.com/ubidzz/Synix-Control-Panel/wiki/Workflow-Safety-and-Recovery) |
 
-| 🚀 Set up your first server | 🎮 Manage an existing server | 🔧 Solve a problem |
-|---|---|---|
-| [Install Synix](https://github.com/ubidzz/Synix-Control-Panel/wiki/Getting-Started-&-Installation)<br />[Create a server](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard)<br />[Complete the first start](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start) | [Import existing files](https://github.com/ubidzz/Synix-Control-Panel/wiki/Importing-Existing-Servers)<br />[Schedule maintenance](https://github.com/ubidzz/Synix-Control-Panel/wiki/Maintenance-&-Watchdog)<br />[Back up or move servers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers) | [Check readiness](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start)<br />[Fix connection issues](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding)<br />[Troubleshooting & FAQs](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs) |
-
-> **New to hosting?** Start with one server and the default Beginner mode. You do not need to write startup commands for an ordinary supported setup. Some games still require their own account, license, runtime, token, or in-game setup.
-
-## Your first server, in order
-
-**Install Synix → Add Server → Review settings → Start → Test joining → Back up**
-
-The [getting-started guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Getting-Started-&-Installation) walks through the whole process. The four checkpoints inside Server Setup track configuration readiness, not game-download progress.
-
-## Game-specific guides
-
-| ⛏️ Minecraft | 🏭 Satisfactory | 🏜️ Dune: Awakening |
-|---|---|---|
-| Java and Bedrock, supported loaders, console commands, and player tools.<br /><br />**[Open Minecraft guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Minecraft-Server-Guide)** | Finish in-game setup, then connect the local API with one button.<br /><br />**[Open Satisfactory guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center)** | Prerequisites, elevated deployment tool, VM ownership, and lifecycle limits.<br /><br />**[Open Dune guide](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide)** |
-
-**[Browse the full game catalog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List)** · **[Manage mods & plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins)**
+For a new server: install Synix, add the game, complete required settings, open **step 3 — Review**, save, run Readiness, and start. Confirm the expected world and a client connection before adding mods or enabling unattended maintenance.
 
 ## Everyday management
 
-| Guide | What you will find |
+- [Server Configuration & Dashboard](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard): setup pages, review-before-save, lifecycle controls, and server options.
+- [Configuration Editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor): supported file formats, YAML, shared settings, repair, and failed-save recovery.
+- [Networking & Port Forwarding](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding): LAN/WAN access, ports, queries, and troubleshooting.
+- [Maintenance & Watchdog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Maintenance-&-Watchdog): pre-start backup/update, schedules, player waits, and crash recovery.
+- [Backups, Restore & Transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers): coverage, verification, retention, full restore, and moving to another PC.
+- [Workflow Safety & Recovery](https://github.com/ubidzz/Synix-Control-Panel/wiki/Workflow-Safety-and-Recovery): what happens when an operation cannot finish.
+- [Settings, Languages & Privacy](https://github.com/ubidzz/Synix-Control-Panel/wiki/Settings-Languages-and-Privacy): themes, languages, protected credentials, and background operation.
+- [Discord Notifications](https://github.com/ubidzz/Synix-Control-Panel/wiki/Discord-Notifications): event notifications and webhook safety.
+- [Troubleshooting & FAQs](https://github.com/ubidzz/Synix-Control-Panel/wiki/Troubleshooting-&-FAQs): common problems and useful support reports.
+
+## Games, mods, and plugins
+
+| Guide | What it covers |
 |---|---|
-| [Dashboard & server setup](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Configuration-&-Dashboard) | Beginner/Advanced modes, setup pages, lifecycle controls, and Server Options |
-| [Readiness & first start](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start) | Required files, runtimes, ports, validation, and local verification |
-| [Configuration editor](https://github.com/ubidzz/Synix-Control-Panel/wiki/Configuration-Editor) | Supported file formats, managed values, validation, and safe edits |
-| [Maintenance & watchdog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Maintenance-&-Watchdog) | Backup/update-on-start, schedules, player waiting, and recovery |
-| [Backups, restore & transfers](https://github.com/ubidzz/Synix-Control-Panel/wiki/Backups-Restore-and-Transfers) | Coverage, integrity checks, retention, and moving to another PC |
-| [Networking & ports](https://github.com/ubidzz/Synix-Control-Panel/wiki/Networking-&-Port-Forwarding) | LAN/WAN access, game-specific protocols, firewall, and NAT limitations |
-| [Settings, languages & privacy](https://github.com/ubidzz/Synix-Control-Panel/wiki/Settings-Languages-and-Privacy) | Theme, console visibility, download limits, translations, and privacy |
-| [Discord notifications](https://github.com/ubidzz/Synix-Control-Panel/wiki/Discord-Notifications) | Webhooks, event routing, and notification troubleshooting |
+| [Minecraft Control Center](https://github.com/ubidzz/Synix-Control-Panel/wiki/Minecraft-Server-Guide) | Java/Bedrock, loaders and plugin runtimes, console, players, settings, modpacks, worlds, backups, schedules, recovery, and diagnostics |
+| [ARK mods](https://github.com/ubidzz/Synix-Control-Panel/wiki/ARK-Mods-and-Provider-IDs) | Ascended/CurseForge versus Evolved/Steam Workshop, ordered IDs, and what importing a package actually does |
+| [Empyrion](https://github.com/ubidzz/Synix-Control-Panel/wiki/Empyrion-Scenarios-and-Server-Mods) | Complete scenarios, separate world activation, server-code mods, updates, and rollback |
+| [Rust](https://github.com/ubidzz/Synix-Control-Panel/wiki/Rust-Server-Guide) | Vanilla/Oxide, C# plugins, identity, Rust+, and update behavior |
+| [Other game mod workflows](https://github.com/ubidzz/Synix-Control-Panel/wiki/Other-Game-Mod-Workflows) | 7 Days to Die, BeamMP, Conan Exiles, Valheim, and manually configured destinations |
+| [Satisfactory Control Center](https://github.com/ubidzz/Synix-Control-Panel/wiki/Satisfactory-Control-Center) | Optional local API connection, live settings, saves, console, and token safety |
+| [Dune: Awakening](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide) | External deployment, prerequisites, and VM/battlegroup limits |
+| [Mods & Plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins) | Source-first import, package inspection, file preview, loader requirements, and recovery |
+| [Game Mod Support](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) | Every built-in game's documented mod methods or verification status, with references |
+| [Game List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List) | All 227 built-in definitions, template ports, and recorded verification coverage |
 
-## Know the boundaries
+## Understand the limits
 
-> **Local by design.** Synix runs game servers on your PC. It is not a hosted web panel or public relay. Routine management uses standard Windows permissions; specific system changes and game launchers can require their own permission prompt.
+Synix is a **local Windows desktop manager**, not a multi-tenant web-hosting panel. It does not include a public relay or guarantee that a server is reachable through your router.
 
-- The catalog includes more than 200 definitions; availability does not certify every game version or mod combination.
-- Player counts, named-player lists, console commands, and configuration tools depend on the game's capabilities.
-- Network Guard is an experimental warning feature, not DDoS protection.
-- There is no subscription or paid server-slot requirement. Use is subject to the project's [personal, non-commercial license terms](https://github.com/ubidzz/Synix-Control-Panel/blob/master/LICENSE.md).
+The 227 game definitions are not 227 certifications. The bundled mod-support catalog records documented server-side methods for 100 games; 127 need further verification. Neither a documented method nor a recognized package proves that every version, dependency, or mod combination works. A game can support mods without having an automatic Synix installation rule.
 
-## Help improve Synix
+Opening a guide, reading a package, or preparing a change does not start a server. Apply/review confirmations explain the actual changes. Keep independent backups of important saves, especially those outside the installation folder.
 
-Use **Settings → Report a Problem**, [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues), or [Synix Discord](https://discord.gg/WduKEU3j8s). Contributors can start with [Development & Game Definitions](https://github.com/ubidzz/Synix-Control-Panel/wiki/Development-and-Game-Definitions).
+Normal operation uses standard Windows permissions. Mods run with the game server's permissions; a scan is not a sandbox. Privacy Mode does not redact every game file or log. Network Guard is an experimental warning feature, not DDoS protection.
 
-> **Share safely.** Never post passwords, application tokens, Discord webhooks, or unreviewed server logs.
+## Versions, contributions, and support
 
-*Documentation reviewed for v1.0.24 on September 5, 2026.*
+- Current release guide: [v1.0.25](https://github.com/ubidzz/Synix-Control-Panel/wiki/Release-v1.0.25).
+- Historical release guide: [v1.0.24](https://github.com/ubidzz/Synix-Control-Panel/wiki/Release-v1.0.24).
+- Contributors: [Development & Game Definitions](https://github.com/ubidzz/Synix-Control-Panel/wiki/Development-and-Game-Definitions).
+- Project terms: [License](https://github.com/ubidzz/Synix-Control-Panel/blob/v1.0.25/LICENSE.md). Source availability does not remove personal/non-commercial-use and redistribution restrictions.
+- Support: use **Settings → Report a Problem** or [GitHub Issues](https://github.com/ubidzz/Synix-Control-Panel/issues). Review everything before sharing; remove passwords, tokens, webhook URLs, and private server files.
+
+Documentation reviewed September 28, 2026 against the v1.0.25 source. Follow the installed application's specific messages and current game-author instructions when they differ from a general example.
