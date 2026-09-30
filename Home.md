@@ -46,13 +46,13 @@ For a new server: install Synix, add the game, complete required settings, open 
 | [Dune: Awakening](https://github.com/ubidzz/Synix-Control-Panel/wiki/Dune:-Awakening-Server-Guide) | External deployment, prerequisites, and VM/battlegroup limits |
 | [Mods & Plugins](https://github.com/ubidzz/Synix-Control-Panel/wiki/Mods-and-Plugins) | Source-first import, package inspection, file preview, loader requirements, and recovery |
 | [Game Mod Support](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) | Every built-in game's documented mod methods or verification status, with references |
-| [Game List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List) | All 227 built-in definitions, template ports, and recorded verification coverage |
+| [Game List](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List) | 220 profiles after the Steam download audit, with package selectors, template ports and historical verification |
 
 ## Understand the limits
 
 Synix is a **local Windows desktop manager**, not a multi-tenant web-hosting panel. It does not include a public relay or guarantee that a server is reachable through your router.
 
-The 227 game definitions are not 227 certifications. The bundled mod-support catalog records documented server-side methods for 100 games; 127 need further verification. Neither a documented method nor a recognized package proves that every version, dependency, or mod combination works. A game can support mods without having an automatic Synix installation rule.
+The corrected catalog has 220 game definitions, not 220 certifications. The retained mod-support entries document server-side methods for 97 games; 123 need further verification. The [September 29 Steam download audit](https://github.com/ubidzz/Synix-Control-Panel/wiki/Steam-Download-Audit) removes seven unusable installer profiles and corrects download selections. These changes require a new application build/release; the published v1.0.25 installer is unchanged. Neither a documented method nor a recognized package proves that every version, dependency, or mod combination works. A game can support mods without having an automatic Synix installation rule.
 
 Opening a guide, reading a package, or preparing a change does not start a server. Apply/review confirmations explain the actual changes. Keep independent backups of important saves, especially those outside the installation folder.
 

@@ -50,7 +50,7 @@ Dependencies, client installation, licenses, provider registration, and version 
 
 **Mod support & setup** shows the game's documented methods, review date, references, and whether Synix has automatic import rules. **Needs verification** does not mean “cannot be modded.”
 
-The [Game Mod Support catalog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) covers all 227 built-in game definitions. Documented mod support and successful live install/start/stop/monitoring tests are separate things.
+The [Game Mod Support catalog](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-Mod-Support) covers all 220 profiles retained after the [Steam Download Audit](https://github.com/ubidzz/Synix-Control-Panel/wiki/Steam-Download-Audit). The corrected catalog requires a new Synix build; the published v1.0.25 installer remains unchanged. Documented mod support and successful live install/start/stop/monitoring tests are separate things.
 
 ## Built-in managed routes
 

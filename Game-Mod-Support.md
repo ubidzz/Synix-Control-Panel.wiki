@@ -1,10 +1,12 @@
 # Game Mod Support
 
-[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME CONTENT CATALOG** · v1.0.25
+[← All guides](https://github.com/ubidzz/Synix-Control-Panel/wiki/Home) · **GAME CONTENT CATALOG** · September 29, 2026
 
-This page reproduces the server-mod findings bundled with Synix v1.0.25: **100 games with documented methods** and **127 needing verification**, covering all **227 game definitions**.
+This page retains the existing server-mod findings for the **220 profiles** in the corrected catalog: **97 games with documented methods** and **123 needing verification**. Seven profiles were removed from the Windows installer catalog after the [Steam Download Audit](https://github.com/ubidzz/Synix-Control-Panel/wiki/Steam-Download-Audit).
 
-The evidence review dates in this catalog are 2026-09-14. Publishing this wiki on September 28 is not a new live test of every game or a fresh audit of every external page.
+The catalog corrections require a new Synix build/release; the already-published v1.0.25 installer still contains the earlier catalog.
+
+The evidence review dates in this catalog are 2026-09-14. The September 29 download audit changes catalog membership, not the underlying September 14 mod-method review dates. It is not a new live test of every mod or a fresh review of every mod-method reference.
 
 Open **Mod & Plugin Manager → Mod support & setup** to see the installed build's entry and references.
 
@@ -38,7 +40,6 @@ These notes and source links come from the bundled support catalog. Check the so
 | Arma Reforger | Bohemia Workshop mods; Local testing add-ons | Use game.mods GUID entries in the server JSON. Local -addons/-addonsDir testing is a separate hosting mode, not Steam Workshop ID installation. | [Source 1](https://community.bistudio.com/wiki/Arma_Reforger:Server_Config) · [Source 2](https://community.bistudio.com/wiki/Arma_Reforger:Server_Hosting) |
 | Assetto Corsa | Custom cars/tracks; AssettoServer extensions | Content and configuration/checksums must match the chosen car and track. AssettoServer is a separate compatible server implementation, not a generic file-copy plugin loader. | [Source 1](https://github.com/compujuckel/AssettoServer) · [Source 2](https://github.com/compujuckel/assettoserver-docs/blob/master/docs/thebeginnersguide.md) |
 | Barotrauma | Content packages | Keep each content package and filelist.xml together and enable packages in the server's configuration. The published guide flags version-dependent details; verify current paths. | [Source](https://barotraumagame.com/wiki/Enabling_Mods_on_a_Dedicated_Server) |
-| BattleBit Remastered | Community API modules | BattleBitAPIRunner loads C# modules for a separate API endpoint connected to the community server. It is not the game executable or a mod folder inside it; configure the runner and module dependencies separately. | [Source](https://github.com/BattleBit-Community-Servers/BattleBitAPIRunner) |
 | BeamMP | Server Lua plugins; Client mod ZIPs | Use the configured ResourceFolder. Server/&lt;PluginName&gt; needs a top-level .lua script; Client keeps each mod .zip intact. Custom maps also require the Map setting. | [Source](https://docs.beammp.com/server/manual/) |
 | Black Mesa | SourceMod plugins | Requires a compatible Metamod:Source and SourceMod build for this server version. Compiled .smx plugins go in bms/addons/sourcemod/plugins; accompanying translations, gamedata and extensions retain their documented folders. | [Source 1](https://github.com/alliedmodders/sourcemod/blob/master/gamedata/core.games/common.games.txt) · [Source 2](https://wiki.alliedmods.net/Managing_your_Sourcemod_installation) |
 | Blade Symphony | SourceMod plugins | SourceMod maintains game or engine support. Use the correct game/version-specific loader build; verify its game folder before importing plugins. | [Source](https://github.com/alliedmodders/sourcemod/blob/master/gamedata/core.games/common.games.txt) |
@@ -99,12 +100,10 @@ These notes and source links come from the bundled support catalog. Check the so
 | Palworld | Workshop server mods; Native server mod deployment | Windows dedicated-server mods need a server-compatible Info.json, files in the selected Workshop directory, and PackageName entries plus bGlobalEnableMod in Mods/PalModSettings.ini. -workshopdir overrides the path and -NoMods disables mods. The game applies install rules; Synix does not execute package instructions. | [Source](https://docs.palworldgame.com/settings-and-operation/mod/) |
 | Pirates, Vikings, and Knights II | SourceMod plugins | Requires a compatible Metamod:Source and SourceMod build for this server version. Compiled .smx plugins go in pvkii/addons/sourcemod/plugins; accompanying translations, gamedata and extensions retain their documented folders. | [Source 1](https://github.com/alliedmodders/sourcemod/blob/master/gamedata/core.games/common.games.txt) · [Source 2](https://wiki.alliedmods.net/Managing_your_Sourcemod_installation) |
 | Project Zomboid | Multiplayer mods | The developer documents multiplayer mod support and a mod manager. Build 41 and Build 42 mods are not interchangeable; mod identifiers, dependencies, load order and the dedicated-server setup must match the installed build. Review unstable-build warnings and back up the world before changes. | [Source 1](https://projectzomboid.com/blog/features-overview-build-42-20/) · [Source 2](https://projectzomboid.com/blog/news/2024/12/build-42-unstable/) |
-| Quake Live | minqlx server plugins | minqlx extends the dedicated server with Python plugins. It targets the Linux server and needs its own loader/configuration; this is not automatic support for Synix's Windows executable. | [Source](https://github.com/MinoMino/minqlx) |
 | Reign of Kings | Oxide/uMod plugins | Requires the matching game-specific loader and version. .cs plugins are source code compiled by the loader, not by Synix. Verify current loader availability for legacy games. | [Source 1](https://umod.org/documentation/games) · [Source 2](https://umod.org/documentation/plugins/installation) |
 | rFactor 2 | Car and track component packages; Race-event packages | Dedicated hosting uses installed car/track components and a matching race-event/series package. Put .rfcmp/.rfmod packages in Packages, then install them with the game's ModMgr; copying files alone is not installation. The event must reference installed content, and paid content has separate hosting requirements. | [Source 1](https://docs.studio-397.com/pages/viewpage.action?navigatingVersions=true&pageId=48726029) · [Source 2](https://docs.studio-397.com/pages/viewpage.action?pageId=20808370) |
 | Ricochet | AMX Mod X plugins | Requires a compatible Metamod and AMX Mod X installation. Compiled .amxx files go under the game's addons/amxmodx/plugins and must be enabled in configs/plugins.ini. Module/support files have separate destinations. | [Source 1](https://wiki.alliedmods.net/AMX_Mod_X_1.9_Release_Notes) · [Source 2](https://wiki.alliedmods.net/Installing_AMX_Mod_X_Manually) |
 | Rising World | Server plugins | The developer documents per-plugin subfolders for Java-edition server plugins. The current and legacy editions use different APIs; verify the installed edition and plugin format before using a destination. | [Source](https://forum.rising-world.net/thread/5363-how-to-install-run-a-plugin-java-version/) |
-| Risk of Rain 2 | Dedicated-server BepInEx plugins | Dedicated-server plugins such as R2DSEssentials require the matching BepInEx dependency chain. Match server and client mod requirements; not every client Thunderstore mod works on the dedicated server. | [Source](https://thunderstore.io/c/riskofrain2/p/IHarbHD/DebugToolkit/v/3.8.2/) |
 | Rust | Oxide/uMod plugins | Requires the matching game-specific loader and version. .cs plugins are source code compiled by the loader, not by Synix. Verify current loader availability for legacy games. | [Source 1](https://umod.org/documentation/games) · [Source 2](https://umod.org/documentation/plugins/installation) |
 | Satisfactory | Satisfactory Mod Loader server mods | Requires a compatible SML and dedicated-server builds of the mods and dependencies. Complete packages use FactoryGame/Mods. Client-only packages will not work; the mod's server-platform support must be checked. | [Source 1](https://docs.ficsit.app/satisfactory-modding/v3.8.0/ForUsers/DedicatedServerSetup.html) · [Source 2](https://docs.ficsit.app/satisfactory-modding/v3.7.0/ManualInstallDirections.html) |
 | SCP: Secret Laboratory | LabAPI plugins | Current dedicated servers bundle LabAPI. Use plugins built for the matching API and the server instance's configured plugin directory. Older EXILED or other framework plugins are not automatically interchangeable. | [Source](https://github.com/northwood-studios/LabAPI) |
@@ -138,23 +137,22 @@ You may still inspect a ZIP/folder, but confirm the destination and activation u
 |---|---|---|---|
 | Abiotic Factor | Action: Source | Airmen | America's Army: Proving Grounds |
 | Angels Fall First | ASKA | Assetto Corsa Competizione | ASTRONEER |
-| Atlas | Automobilista 2 | Avorion | Battle Splash 2.0 |
-| Beasts of Bermuda | Beyond the Wire | Blackwake | BrainBread 2 |
-| Chivalry: Deadliest Warrior | Chivalry: Medieval Warfare | Citadel: Forged with Fire | Codename CURE |
-| Craftopia | Creativerse | CryoFall | Cubic Odyssey |
-| D.A.T.A | Dark and Light | Darkest Hour: Europe '44-'45 | Day of Dragons |
-| Days of War | Deadlived | DeadPoly | Deadside |
-| Desynced | DUCKSIDE | Dune: Awakening | Dysterra |
-| Eden Star | Enshrouded | Evolution Survival | Foundry |
-| Frozen Flame | Half-Life Deathmatch: Source | Hanako: Honor & Blade | Heat |
-| HELL'S NEW WORLD | Hellion | HumanitZ | HYPERCHARGE: Unboxed |
-| Isles of Yore | Jabroni Brawl: Episode 3 | JBMod | Just Cause 2: Multiplayer |
-| Just Cause 3 Multiplayer | Killing Floor | Killing Floor 2 | Last Oasis |
-| Life is Feudal: Your Own | Longvinter | Mainland | Memories of Mars |
-| Miscreated | Modular Combat | Monday Night Combat | Natural Selection 2 |
-| Night of the Dead | Nightingale | No One Survived | NS2: Combat |
-| Operation: Harsh Doorstop | Out of Reach | Outlaws of the Old West | Painkiller: Hell & Damnation |
-| Pavlov VR | PixARK | Plains of Pain | PlayerVs |
+| Atlas | Automobilista 2 | Avorion | Beasts of Bermuda |
+| Beyond the Wire | Blackwake | BrainBread 2 | Chivalry: Deadliest Warrior |
+| Chivalry: Medieval Warfare | Citadel: Forged with Fire | Codename CURE | Craftopia |
+| Creativerse | CryoFall | Cubic Odyssey | D.A.T.A |
+| Dark and Light | Darkest Hour: Europe '44-'45 | Day of Dragons | Days of War |
+| Deadlived | DeadPoly | Desynced | Dune: Awakening |
+| Dysterra | Eden Star | Enshrouded | Evolution Survival |
+| Foundry | Frozen Flame | Half-Life Deathmatch: Source | Hanako: Honor & Blade |
+| Heat | HELL'S NEW WORLD | Hellion | HumanitZ |
+| HYPERCHARGE: Unboxed | Isles of Yore | Jabroni Brawl: Episode 3 | JBMod |
+| Just Cause 2: Multiplayer | Just Cause 3 Multiplayer | Killing Floor | Killing Floor 2 |
+| Last Oasis | Life is Feudal: Your Own | Longvinter | Mainland |
+| Memories of Mars | Miscreated | Modular Combat | Monday Night Combat |
+| Natural Selection 2 | Night of the Dead | Nightingale | No One Survived |
+| NS2: Combat | Operation: Harsh Doorstop | Out of Reach | Outlaws of the Old West |
+| Painkiller: Hell & Damnation | PixARK | Plains of Pain | PlayerVs |
 | Primal Carnage: Extinction | Project CARS | Project CARS 2 | Puck |
 | QANGA | RaceRoom | Re.Poly | Red Orchestra 2: Heroes of Stalingrad |
 | Reflex Arena | Return to Moria | Right to Rule | Rising Storm 2: Vietnam |

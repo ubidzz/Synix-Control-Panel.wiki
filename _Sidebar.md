@@ -10,6 +10,7 @@
 - [Readiness & first start](https://github.com/ubidzz/Synix-Control-Panel/wiki/Server-Readiness-and-First-Start)
 - [Import an existing server](https://github.com/ubidzz/Synix-Control-Panel/wiki/Importing-Existing-Servers)
 - [Game list & verification](https://github.com/ubidzz/Synix-Control-Panel/wiki/Game-List)
+- [Steam download audit](https://github.com/ubidzz/Synix-Control-Panel/wiki/Steam-Download-Audit)
 
 ### Games & add-ons
 
